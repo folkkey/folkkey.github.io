@@ -65,8 +65,8 @@
     </p>
 
     <div class="callout">
-      <strong>Try the Live Zero-PoC SBOM Scanner &amp; Continuous KEV Feed</strong>
-      Test any <code>package.json</code>, <code>requirements.txt</code>, <code>go.mod</code>, or CycloneDX SBOM immediately in <a href="https://cve.novaerp.vn/sbom-scanner/?utm_source=github_pages">ExploitFirst Browser SBOM Scanner</a>, explore 420,400+ defensive CVE dossiers at <a href="https://cve.novaerp.vn/?utm_source=github_pages">cve.novaerp.vn</a>, or configure 10,000-package CI API keys and webhook notifications at <a href="https://cve.novaerp.vn/alerts/?utm_source=github_pages">ExploitFirst Alerts</a>.
+      <strong>Try the Live Zero-PoC SBOM Scanner, OpenVEX Generator &amp; Continuous KEV Feed</strong>
+      Test any <code>package.json</code>, <code>requirements.txt</code>, <code>go.mod</code>, or CycloneDX SBOM immediately in <a href="https://cve.novaerp.vn/sbom-scanner/?utm_source=github_pages">ExploitFirst Browser SBOM Scanner</a>, convert manifests or author EU CRA VEX statements in <a href="https://cra.novaerp.vn/cyclonedx-sbom-generator/?utm_source=github_pages">CycloneDX 1.5 SBOM Generator</a> and <a href="https://cra.novaerp.vn/openvex-generator/?utm_source=github_pages">OpenVEX v0.2.0 Generator</a>, explore 420,892+ defensive CVE dossiers (including 6,000+ static CVE/KEV reference pages) at <a href="https://cve.novaerp.vn/?utm_source=github_pages">cve.novaerp.vn</a>, or configure 10,000-package CI API keys at <a href="https://cve.novaerp.vn/alerts/?utm_source=github_pages">ExploitFirst Alerts</a>.
     </div>
 
     <h2>1. Why CVSS Base Scores Measure Severity, Not Exploitation Probability</h2>
@@ -163,16 +163,17 @@ jobs:
           sarif_file: ${{ steps.guard.outputs.sarif-file }}
           category: exploitfirst-sbom-guard</code></pre>
 
-    <h2>4. Workstation, Pre-Commit &amp; Multi-CI Execution (Zero Dependencies)</h2>
+    <h2>4. Workstation, Pre-Commit &amp; Multi-CI Execution (Zero Dependencies + OpenVEX v0.2.0)</h2>
     <p>
-      Waiting for remote CI runners slows developer feedback loops. Both the Node.js ESM CLI (<a href="https://www.npmjs.com/package/exploitfirst-sbom-guard"><code>exploitfirst-sbom-guard</code></a>) and Python 3.11+ stdlib CLI (<a href="https://pypi.org/project/exploitfirst/"><code>exploitfirst</code></a>) ship with <strong>zero transitive third-party packages</strong>, eliminating meta-supply-chain risk inside privileged build agents:
+      Waiting for remote CI runners slows developer feedback loops. Both the Node.js ESM CLI (<a class="badge badge-red" href="https://www.npmjs.com/package/exploitfirst-sbom-guard">npm: exploitfirst-sbom-guard v1.0.0</a>) and Python 3.11+ stdlib CLI (<a class="badge badge-red" href="https://pypi.org/project/exploitfirst/">PyPI: exploitfirst v1.1.0</a>) ship with <strong>zero transitive third-party packages</strong>, eliminating meta-supply-chain risk inside privileged build agents while emitting native SARIF 2.1.0 and EU CRA OpenVEX v0.2.0 artifacts:
     </p>
 
     <pre><code># Local pre-push check in Node.js / TypeScript monorepos
 npx exploitfirst-sbom-guard package.json,services/api/requirements.txt --fail-on-kev
 
-# Python environments (pipx / uvx) with SOC 2 &amp; NIS2 CSV compliance evidence export
-uvx exploitfirst scan pyproject.toml --fail-on-kev</code></pre>
+# Python CLI v1.1.0 (pyproject.toml auto-discovery, SARIF 2.1.0 &amp; EU CRA OpenVEX v0.2.0)
+pip install exploitfirst==1.1.0
+uvx exploitfirst --manifest pyproject.toml --fail-on-kev --format openvex --output exploitfirst.openvex.json</code></pre>
 
     <h2>5. Monorepo Deduplication, Line Fingerprinting &amp; Daily KEV Drift Scans</h2>
     <p>
@@ -195,7 +196,8 @@ uvx exploitfirst scan pyproject.toml --fail-on-kev</code></pre>
       <p>
         Part of the <a href="/">FolkKey 2026–2027 Compliance &amp; Cross-Border Engineering Suite</a> ·
         Live CVE &amp; SBOM Platform: <a href="https://cve.novaerp.vn/?utm_source=github_pages">cve.novaerp.vn</a> ·
-        GitHub Action: <a href="https://github.com/folkkey/exploitfirst-sbom-guard">folkkey/exploitfirst-sbom-guard</a>
+        PyPI CLI: <a href="https://pypi.org/project/exploitfirst/">exploitfirst v1.1.0</a> ·
+        GitHub Action &amp; Release: <a href="https://github.com/folkkey/exploitfirst-sbom-guard/releases/tag/v1.1.0">folkkey/exploitfirst-sbom-guard v1.1.0</a>
       </p>
     </div>
   </footer>

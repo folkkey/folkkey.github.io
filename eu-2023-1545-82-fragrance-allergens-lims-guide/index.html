@@ -46,8 +46,9 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="/">Suite Home</a>
         <a href="https://inci.novaerp.vn/?utm_source=github_pages">InciShield Calculator</a>
+        <a href="https://inci.novaerp.vn/essential-oil-allergen-calculator/?utm_source=github_pages">Essential Oils</a>
+        <a href="https://inci.novaerp.vn/pif-allergen-declaration-generator/?utm_source=github_pages">PIF Generator</a>
         <a href="https://inci.novaerp.vn/vault/?utm_source=github_pages">Formula Vault</a>
-        <a href="https://inci.novaerp.vn/directory/?utm_source=github_pages">82-Allergen Directory</a>
         <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
       </nav>
     </div>
@@ -65,8 +66,8 @@
     </p>
 
     <div class="callout">
-      <strong>100% Browser-Local 82-Allergen Calculator &amp; Formula Vault</strong>
-      Compute grouped Annex III concentrations and PIF CSV audit tables without uploading proprietary formulas in <a href="https://inci.novaerp.vn/?utm_source=github_pages">InciShield 82-Allergen Studio</a>, store multi-SKU formulations privately inside your browser's <a href="https://inci.novaerp.vn/vault/?utm_source=github_pages">IndexedDB Formula Vault</a>, or browse CAS/EC numbers across all 82 substances in the <a href="https://inci.novaerp.vn/directory/?utm_source=github_pages">Annex III Directory</a>.
+      <strong>100% Browser-Local 82-Allergen Calculator, Essential Oil Breakdown &amp; PIF Declaration Generator</strong>
+      Compute grouped Annex III concentrations without uploading proprietary formulas in <a href="https://inci.novaerp.vn/?utm_source=github_pages">InciShield 82-Allergen Studio</a>, audit natural botanical dosages in the <a href="https://inci.novaerp.vn/essential-oil-allergen-calculator/?utm_source=github_pages">Essential Oil Allergen Calculator</a>, export CPSR/RP paperwork via the <a href="https://inci.novaerp.vn/pif-allergen-declaration-generator/?utm_source=github_pages">PIF Allergen Declaration Generator</a>, store formulations privately in <a href="https://inci.novaerp.vn/vault/?utm_source=github_pages">IndexedDB Formula Vault</a>, or browse CAS/EC numbers in the <a href="https://inci.novaerp.vn/directory/?utm_source=github_pages">Annex III Directory</a>.
     </div>
 
     <h2>1. The #1 LIMS &amp; Spreadsheet Failure Mode: Evaluating CAS Rows Before Grouping</h2>
@@ -164,7 +165,7 @@ export function evaluateAnnexIiiFormula(rawLines, casToGroupMap, productType = "
 
     <h2>3. Dual Disclosure of Whole Essential Oils and Constituent Terpenes</h2>
     <p>
-      A frequent question during EU Responsible Person (RP) and Safety Assessor CPSR reviews under <a href="https://inci.novaerp.vn/guides/?utm_source=github_pages">Regulation 2023/1545 Playbooks</a> is whether adding <code>0.40%</code> <em>Lavandula angustifolia</em> essential oil to a leave-on face cream requires declaring only <code>Lavandula Oil/Extract</code> or also its natural constituents. Under Annex III, <strong>both</strong> apply independently:
+      A frequent question during EU Responsible Person (RP) and Safety Assessor CPSR reviews under <a href="https://inci.novaerp.vn/guides/?utm_source=github_pages">Regulation 2023/1545 Playbooks</a>—and modeled interactively in our <a href="https://inci.novaerp.vn/essential-oil-allergen-calculator/?utm_source=github_pages">Essential Oil 82-Allergen Breakdown Calculator</a>—is whether adding <code>0.40%</code> <em>Lavandula angustifolia</em> essential oil to a leave-on face cream requires declaring only <code>Lavandula Oil/Extract</code> or also its natural constituents. Under Annex III, <strong>both</strong> apply independently:
     </p>
     <ol>
       <li><code>Lavandula Oil/Extract</code> (Annex III/360) is present at <code>0.4000%</code> (&gt; <code>0.001%</code>) &rarr; <strong>Declare</strong>.</li>
@@ -177,10 +178,15 @@ export function evaluateAnnexIiiFormula(rawLines, casToGroupMap, productType = "
       Consider a leave-on botanical facial serum dosed with <code>0.15%</code> <em>Citrus Aurantium Peel Oil</em> (containing 92% Limonene, 1.2% Pinene, and 0.8% Citral) blended with <code>0.10%</code> <em>Pinus Mugo</em> leaf oil (containing 45% Pinene and 6% Limonene). If a legacy spreadsheet checks Pinene separately per ingredient, Sweet Orange contributes <code>0.0018%</code> while a lower-dose citrus trace at <code>0.05%</code> would contribute <code>0.0006%</code> (appearing compliant alone). Under grouped Annex III summation, total <code>Limonene</code> equals <code>0.1380% + 0.0060% = 0.1440%</code>, total <code>Pinene</code> equals <code>0.0018% + 0.0450% = 0.0468%</code>, total <code>Citral</code> equals <code>0.0012%</code> (12 ppm &gt; 10 ppm), plus both whole extracts (<code>Citrus Aurantium Peel Oil</code> at <code>0.1500%</code> and <code>Pinus Mugo</code> at <code>0.1000%</code>)—requiring five distinct Annex III INCI label declarations after <code>Parfum</code>.
     </p>
 
-    <h2>5. Protecting Cosmetic Trade Secrets with IndexedDB Formula Vaults</h2>
+    <h2>5. Protecting Cosmetic Trade Secrets with IndexedDB Vaults, PIF Generators &amp; Python CLI (<code>incishield</code>)</h2>
     <p>
-      Exact fragrance base percentages and multi-supplier botanical blends represent core intellectual property for independent beauty brands and contract manufacturers. Rather than storing proprietary BOMs on multi-tenant cloud databases, <a href="https://inci.novaerp.vn/vault/?utm_source=github_pages">InciShield Local Formula Vault</a> persists formulations inside local browser <code>IndexedDB</code> with portable JSON backup/restore, instant <a href="https://inci.novaerp.vn/timeline-2026-2028/?utm_source=github_pages">2026–2028 transition audit checks</a>, and one-click RFC 4180 PIF Annex III CSV export backed by the open MIT dataset at <a href="https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545"><code>folkkey/eu-cosmetics-82-allergens-2023-1545</code></a>.
+      Exact fragrance base percentages and multi-supplier botanical blends represent core intellectual property for independent beauty brands and contract manufacturers. Rather than storing proprietary BOMs on multi-tenant cloud databases, <a href="https://inci.novaerp.vn/vault/?utm_source=github_pages">InciShield Local Formula Vault</a> persists formulations inside local browser <code>IndexedDB</code> with portable JSON backup/restore, instant <a href="https://inci.novaerp.vn/timeline-2026-2028/?utm_source=github_pages">2026–2028 transition audit checks</a>, print-ready CPSR tables from the <a href="https://inci.novaerp.vn/pif-allergen-declaration-generator/?utm_source=github_pages">PIF Allergen Declaration Generator</a>, and one-click RFC 4180 CSV export backed by the open MIT dataset at <a href="https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545"><code>folkkey/eu-cosmetics-82-allergens-2023-1545</code></a>.
     </p>
+    <p>
+      For automated PLM/LIMS batch checks in Python, install our zero-dependency stdlib package (<a class="badge badge-green" href="https://pypi.org/project/incishield/">PyPI: incishield v1.0.0</a>):
+    </p>
+    <pre><code>pip install incishield
+uvx incishield --product-type leave-on --formula "Aqua:85, Glycerin:5, Limonene:0.0025, Menthol:0.0015" --json</code></pre>
   </article>
 
   <footer class="site-footer">
@@ -188,7 +194,8 @@ export function evaluateAnnexIiiFormula(rawLines, casToGroupMap, productType = "
       <p>
         Part of the <a href="/">FolkKey 2026–2027 Compliance &amp; Cross-Border Engineering Suite</a> ·
         Live 82-Allergen Calculator: <a href="https://inci.novaerp.vn/?utm_source=github_pages">inci.novaerp.vn</a> ·
-        Open Dataset: <a href="https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545">folkkey/eu-cosmetics-82-allergens-2023-1545</a>
+        PyPI CLI: <a href="https://pypi.org/project/incishield/">incishield</a> ·
+        Open Dataset &amp; Release: <a href="https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545/releases/tag/v1.0.0">folkkey/eu-cosmetics-82-allergens-2023-1545 v1.0.0</a>
       </p>
     </div>
   </footer>

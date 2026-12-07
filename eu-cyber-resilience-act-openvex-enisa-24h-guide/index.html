@@ -46,8 +46,9 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="/">Suite Home</a>
         <a href="https://cra.novaerp.vn/?utm_source=github_pages">CRAGate Studio</a>
+        <a href="https://cra.novaerp.vn/openvex-generator/?utm_source=github_pages">OpenVEX Generator</a>
+        <a href="https://cra.novaerp.vn/cyclonedx-sbom-generator/?utm_source=github_pages">CycloneDX Generator</a>
         <a href="https://cra.novaerp.vn/enisa-24h/?utm_source=github_pages">ENISA 24h Builder</a>
-        <a href="https://cra.novaerp.vn/vault/?utm_source=github_pages">CRA Vault</a>
         <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
       </nav>
     </div>
@@ -65,8 +66,8 @@
     </p>
 
     <div class="callout">
-      <strong>Interactive Browser-RAM EU CRA Studio &amp; ENISA 24h Dossier Builder</strong>
-      Convert manifests into CycloneDX 1.5 SBOMs and OpenVEX v0.2.0 JSON in <a href="https://cra.novaerp.vn/?utm_source=github_pages">CRAGate Studio</a>, compute statutory UTC deadlines in the <a href="https://cra.novaerp.vn/enisa-24h/?utm_source=github_pages">ENISA Article 14 24h Early Warning Builder</a>, determine conformity modules via the <a href="https://cra.novaerp.vn/classifier/?utm_source=github_pages">Annex III/IV Product Classifier</a>, and archive Annex VII snapshots locally in <a href="https://cra.novaerp.vn/vault/?utm_source=github_pages">CRAGate Technical File Vault</a>.
+      <strong>Interactive Browser-RAM EU CRA Studio, OpenVEX &amp; CycloneDX Generators</strong>
+      Convert lockfiles and manifests locally in the <a href="https://cra.novaerp.vn/cyclonedx-sbom-generator/?utm_source=github_pages">CycloneDX 1.5 SBOM Generator</a>, author spec-valid VEX statements in the <a href="https://cra.novaerp.vn/openvex-generator/?utm_source=github_pages">OpenVEX v0.2.0 Generator</a> or full <a href="https://cra.novaerp.vn/?utm_source=github_pages">CRAGate Studio</a>, compute statutory UTC deadlines in the <a href="https://cra.novaerp.vn/enisa-24h/?utm_source=github_pages">ENISA Article 14 24h Early Warning Builder</a>, determine conformity modules via the <a href="https://cra.novaerp.vn/classifier/?utm_source=github_pages">Annex III/IV Product Classifier</a>, and archive Annex VII snapshots locally in <a href="https://cra.novaerp.vn/vault/?utm_source=github_pages">CRAGate Technical File Vault</a>.
     </div>
 
     <h2>1. Article 14 Three-Stage ENISA &amp; CSIRT Reporting Pipeline</h2>
@@ -105,10 +106,10 @@
 
     <h2>2. Why SBOMs Require OpenVEX v0.2.0 to Satisfy Annex I Part I (2)(a)</h2>
     <p>
-      <strong>Annex I Part II (1)</strong> obligates manufacturers to draw up a machine-readable Software Bill of Materials (SBOM) covering at least top-level dependencies (typically in <strong>CycloneDX 1.5+</strong> or SPDX 2.3). Meanwhile, <strong>Annex I Part I (2)(a)</strong> mandates that products be placed on the market <em>"without known exploitable vulnerabilities."</em>
+      <strong>Annex I Part II (1)</strong> obligates manufacturers to draw up a machine-readable Software Bill of Materials (SBOM) covering at least top-level dependencies (typically in <strong>CycloneDX 1.5+</strong> via our browser-local <a href="https://cra.novaerp.vn/cyclonedx-sbom-generator/?utm_source=github_pages">CycloneDX 1.5 SBOM Generator</a>, or SPDX 2.3). Meanwhile, <strong>Annex I Part I (2)(a)</strong> mandates that products be placed on the market <em>"without known exploitable vulnerabilities."</em>
     </p>
     <p>
-      In modern Node.js, Python, Go, Rust, or Java containers, raw SBOM scanners regularly flag dozens of transitive CVEs whose vulnerable functions are never compiled, imported, or exposed to untrusted input. Shipping a raw SBOM with unaddressed CVE matches creates an audit liability inside your <strong>Annex VII Technical Documentation</strong> unless accompanied by a machine-readable <strong>OpenVEX v0.2.0</strong> document recording one of the five standardized <code>not_affected</code> justifications (or an explicit <code>affected</code> remediation plan):
+      In modern Node.js, Python, Go, Rust, or Java containers, raw SBOM scanners regularly flag dozens of transitive CVEs whose vulnerable functions are never compiled, imported, or exposed to untrusted input. Shipping a raw SBOM with unaddressed CVE matches creates an audit liability inside your <strong>Annex VII Technical Documentation</strong> unless accompanied by a machine-readable <strong>OpenVEX v0.2.0</strong> document (authorable interactively in the <a href="https://cra.novaerp.vn/openvex-generator/?utm_source=github_pages">OpenVEX v0.2.0 Statement Generator</a>) recording one of the five standardized <code>not_affected</code> justifications (or an explicit <code>affected</code> remediation plan):
     </p>
     <ul>
       <li><code>component_not_present</code> — Vulnerable sub-package was stripped during tree-shaking or multi-stage container build.</li>
@@ -146,10 +147,15 @@
   ]
 }</code></pre>
 
-    <h2>3. Automating OpenVEX v0.2.0 &amp; Article 14 Gating in GitHub Actions</h2>
+    <h2>3. Automating OpenVEX v0.2.0 &amp; Article 14 Gating via GitHub Actions &amp; PyPI CLIs</h2>
     <p>
-      To keep Annex VII Technical Files synchronized with every release tag and detect newly listed CISA KEV vulnerabilities before deployment, add the reusable <a href="https://github.com/folkkey/eu-cra-sbom-openvex-toolkit"><code>folkkey/eu-cra-sbom-openvex-toolkit@v1</code></a> composite Action to your CI workflow:
+      To keep Annex VII Technical Files synchronized with every release tag and detect newly listed CISA KEV vulnerabilities before deployment, add the reusable <a href="https://github.com/folkkey/eu-cra-sbom-openvex-toolkit"><code>folkkey/eu-cra-sbom-openvex-toolkit@v1</code></a> composite Action to your CI workflow, or run our zero-dependency Python CLIs (<a class="badge badge-blue" href="https://pypi.org/project/cragate/">PyPI: cragate v1.0.0</a> and <a class="badge badge-red" href="https://pypi.org/project/exploitfirst/">PyPI: exploitfirst v1.1.0</a>) in any build runner:
     </p>
+
+    <pre><code># Local / GitLab CI / Jenkins Python stdlib CLIs (zero transitive dependencies)
+pip install cragate exploitfirst==1.1.0
+uvx cragate --manifest package-lock.json --emit-openvex vex.json --fail-on-kev
+uvx exploitfirst --manifest pyproject.toml --format openvex --output exploitfirst.openvex.json</code></pre>
 
     <pre><code>- name: EU CRA Gate — SBOM, CISA KEV &amp; OpenVEX 0.2.0
   id: cra_gate
@@ -221,7 +227,8 @@
       <p>
         Part of the <a href="/">FolkKey 2026–2027 Compliance &amp; Cross-Border Engineering Suite</a> ·
         Live EU CRA Studio: <a href="https://cra.novaerp.vn/?utm_source=github_pages">cra.novaerp.vn</a> ·
-        GitHub Action &amp; Dataset: <a href="https://github.com/folkkey/eu-cra-sbom-openvex-toolkit">folkkey/eu-cra-sbom-openvex-toolkit@v1</a>
+        PyPI CLI: <a href="https://pypi.org/project/cragate/">cragate</a> ·
+        GitHub Action &amp; Release: <a href="https://github.com/folkkey/eu-cra-sbom-openvex-toolkit/releases/tag/v1.0.0">folkkey/eu-cra-sbom-openvex-toolkit@v1</a>
       </p>
     </div>
   </footer>

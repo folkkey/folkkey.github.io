@@ -46,6 +46,8 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="/">Suite Home</a>
         <a href="https://dutymeter.com/?utm_source=github_pages">DutyMeter App</a>
+        <a href="https://dutymeter.com/commercial-invoice-generator/?utm_source=github_pages">Commercial Invoice</a>
+        <a href="https://dutymeter.com/us-section-321-calculator/?utm_source=github_pages">Section 321</a>
         <a href="https://dutymeter.com/bulk-csv/?utm_source=github_pages">Bulk CSV</a>
         <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
       </nav>
@@ -64,8 +66,8 @@
     </p>
 
     <div class="callout">
-      <strong>Interactive Multi-Corridor Landed-Cost Simulator (Zero COGS Upload)</strong>
-      Run these exact formulas on single SKUs in <a href="https://dutymeter.com/?utm_source=github_pages">DutyMeter Main Calculator</a>, drop up to 10,000 Shopify/ERP rows into the browser-RAM <a href="https://dutymeter.com/bulk-csv/?utm_source=github_pages">Client-Side Bulk CSV Simulator</a>, or compare direct IOSS vs local 3PL fulfillment in the <a href="https://dutymeter.com/ioss-calculator/?utm_source=github_pages">EU IOSS €3 + €2 UHF Comparator</a>.
+      <strong>Interactive Multi-Corridor Landed-Cost Simulator &amp; Customs Generators (Zero COGS Upload)</strong>
+      Run these exact formulas on single SKUs in <a href="https://dutymeter.com/?utm_source=github_pages">DutyMeter Main Calculator</a>, model post-de-minimis US parcel margin in the <a href="https://dutymeter.com/us-section-321-calculator/?utm_source=github_pages">US Section 321 Repeal Calculator</a>, export CBP/IOSS-ready paperwork in the <a href="https://dutymeter.com/commercial-invoice-generator/?utm_source=github_pages">Commercial Invoice Generator</a>, drop up to 10,000 Shopify/ERP rows into the browser-RAM <a href="https://dutymeter.com/bulk-csv/?utm_source=github_pages">Client-Side Bulk CSV Simulator</a>, or compare direct IOSS vs local 3PL fulfillment in the <a href="https://dutymeter.com/ioss-calculator/?utm_source=github_pages">EU IOSS €3 + €2 UHF Comparator</a>.
     </div>
 
     <h2>1. Statutory Timeline &amp; Tariff Regime Matrix (2026–2027)</h2>
@@ -157,7 +159,7 @@ function computeEuDirectIossParcel({ items, shippingEur, destinationVatRate }) {
       <li><strong>Column 1 MFN Base Rate:</strong> For example, <code>16.0%</code> on <a href="https://dutymeter.com/en/duty/china-to-us/apparel-woven/?utm_source=github_pages">woven apparel</a>, <code>16.5%–32%</code> on synthetic knitwear, or <code>8.5%–20%</code> on <a href="https://dutymeter.com/en/duty/china-to-us/leather-footwear/?utm_source=github_pages">leather footwear</a>.</li>
       <li><strong>Origin-Specific Trade Remedies:</strong> Section 301 Lists 1–4A and reciprocal/IEEPA surcharges on <a href="https://dutymeter.com/en/duty/china-to-us/?utm_source=github_pages">China-to-US shipments</a> versus MFN-plus-reciprocal treatment on <a href="https://dutymeter.com/en/duty/vietnam-to-us/?utm_source=github_pages">Vietnam-to-US corridors</a>.</li>
       <li><strong>Merchandise Processing Fee (MPF):</strong> Informal commercial entries incur automated informal MPF (<code>$2.62+</code> per entry), while formal entries accrue <code>0.3464%</code> ad-valorem MPF subject to CBP fiscal-year minimum and maximum caps, plus <code>0.125%</code> Harbor Maintenance Fee (HMF) on ocean containerized cargo.</li>
-      <li><strong>Brokerage &amp; DDP Margin Reverse-Solving:</strong> Instead of adding duties after discounting retail prices, reverse-solve target contribution margin using <a href="https://dutymeter.com/shopify-ddp-margin/?utm_source=github_pages">DutyMeter Shopify DDP Margin Calculator</a>.</li>
+      <li><strong>Brokerage, Commercial Invoices &amp; DDP Margin Reverse-Solving:</strong> Model legacy <code>$800</code> Section 321 vs 2026–2027 formal/informal entry duty &amp; MPF side-by-side in the <a href="https://dutymeter.com/us-section-321-calculator/?utm_source=github_pages">US Section 321 Repeal Calculator</a>, reverse-solve target contribution margin using <a href="https://dutymeter.com/shopify-ddp-margin/?utm_source=github_pages">DutyMeter Shopify DDP Margin Calculator</a>, and generate compliant 10-digit HTS / Incoterms 2020 paperwork via the <a href="https://dutymeter.com/commercial-invoice-generator/?utm_source=github_pages">Commercial Invoice Generator</a>.</li>
     </ol>
 
     <h2>4. EU 3PL Bonded Warehouse Break-Even Equation</h2>
@@ -165,10 +167,17 @@ function computeEuDirectIossParcel({ items, shippingEur, destinationVatRate }) {
       When should a non-EU merchant switch from direct IOSS air-packet fulfillment to bulk freight into a Dutch, German, or Polish 3PL warehouse? Define <code>N</code> as monthly EU parcel volume, <code>k</code> as average distinct HS6 subheadings per parcel, <code>V<sub>fob</sub></code> as wholesale manufacturing COGS (typically 28%–35% of DTC retail price <code>V<sub>ret</sub></code>), and <code>r<sub>mfn</sub></code> as the ad-valorem MFN tariff rate. Bulk import saves <code>(3k + 1.50) - (V<sub>fob</sub> &times; r<sub>mfn</sub>)</code> per order in border fees and tariff-base compression, offset by monthly EU storage overhead <code>F<sub>3pl</sub></code> and local fulfillment differential <code>&Delta;S</code>. Whenever monthly EU orders exceed <code>250–400 parcels</code> on multi-SKU baskets, local EU free-circulation release almost always outperforms direct IOSS parcel dispatch.
     </p>
 
-    <h2>5. Auditing 10,000 SKUs Locally Without Exposing Supplier COGS</h2>
+    <h2>5. Auditing 10,000 SKUs Locally &amp; Automating via Python CLI (<code>dutymeter</code>)</h2>
     <p>
-      Uploading proprietary FOB supplier price lists and SKU gross margins to third-party SaaS servers creates unnecessary commercial leakage risk. Using Web Workers and streaming CSV parsing inside browser memory, <a href="https://dutymeter.com/bulk-csv/?utm_source=github_pages">DutyMeter Bulk CSV Simulator</a> processes 10,000-row Shopify or ERP exports locally in under two seconds, outputting per-SKU customs duties, IOSS/UHF surcharges, HS rates via <a href="https://dutymeter.com/hs-code-lookup/?utm_source=github_pages">HS Code Lookup</a>, and repriced DDP retail columns across all <a href="https://dutymeter.com/en/?utm_source=github_pages">global trade corridors</a>.
+      Uploading proprietary FOB supplier price lists and SKU gross margins to third-party SaaS servers creates unnecessary commercial leakage risk—see our benchmark in the <a href="https://dutymeter.com/landed-cost-software-comparison/?utm_source=github_pages">2026–2027 Landed-Cost Software Comparison</a>. Using Web Workers and streaming CSV parsing inside browser memory, <a href="https://dutymeter.com/bulk-csv/?utm_source=github_pages">DutyMeter Bulk CSV Simulator</a> processes 10,000-row Shopify or ERP exports locally in under two seconds, outputting per-SKU customs duties, IOSS/UHF surcharges, HS rates via <a href="https://dutymeter.com/hs-code-lookup/?utm_source=github_pages">HS Code Lookup</a>, print-ready <a href="https://dutymeter.com/commercial-invoice-generator/?utm_source=github_pages">Commercial Invoices</a>, and repriced DDP retail columns across all <a href="https://dutymeter.com/en/?utm_source=github_pages">global trade corridors</a>.
     </p>
+    <p>
+      For ERP pricing pipelines and automated CI margin audits, run the zero-dependency Python CLI (<a class="badge badge-amber" href="https://pypi.org/project/dutymeter/">PyPI: dutymeter v1.0.0</a>):
+    </p>
+    <pre><code>pip install dutymeter
+# Post-Section-321 US DDP landed cost &amp; EU sub-€150 IOSS €3/line + €2 UHF simulation
+uvx dutymeter --origin CN --dest US --category apparel_knit --value 65 --shipping 12 --incoterm DDP --json
+dutymeter --origin CN --dest DE --category cosmetics_skincare --value 48 --lines 2 --shipping 9 --currency EUR --incoterm IOSS</code></pre>
   </article>
 
   <footer class="site-footer">
@@ -176,7 +185,8 @@ function computeEuDirectIossParcel({ items, shippingEur, destinationVatRate }) {
       <p>
         Part of the <a href="/">FolkKey 2026–2027 Compliance &amp; Cross-Border Engineering Suite</a> ·
         Live Calculator: <a href="https://dutymeter.com/?utm_source=github_pages">dutymeter.com</a> ·
-        Open Dataset: <a href="https://github.com/folkkey/dutymeter-tariff-rules-2026">folkkey/dutymeter-tariff-rules-2026</a>
+        PyPI CLI: <a href="https://pypi.org/project/dutymeter/">dutymeter</a> ·
+        Open Dataset &amp; Release: <a href="https://github.com/folkkey/dutymeter-tariff-rules-2026/releases/tag/v1.0.0">folkkey/dutymeter-tariff-rules-2026 v1.0.0</a>
       </p>
     </div>
   </footer>

@@ -2,11 +2,11 @@
 
 > Authoritative open engineering hub (https://folkkey.github.io/) for 2026–2027 customs tariff reforms, EU Cyber Resilience Act (Regulation (EU) 2024/2847) SBOM & OpenVEX v0.2.0 automation, Commission Regulation (EU) 2023/1545 82 fragrance allergen LIMS compliance, and Zero-PoC CISA KEV + FIRST EPSS vulnerability triage.
 
-## Live Browser-First Calculators & API Platforms
-- [DutyMeter — 2026–2027 Cross-Border Landed Cost & DDP Margin Calculator](https://dutymeter.com/?utm_source=github_pages): EU July 2026 €3 flat duty, Nov 2026 €2 Union Handling Fee (UHF), US Section 321 repeal, and [10,000-row Client-Side Bulk CSV Simulator](https://dutymeter.com/bulk-csv/?utm_source=github_pages).
-- [ExploitFirst — Zero-PoC CISA KEV, FIRST EPSS & OSV CVE Intelligence](https://cve.novaerp.vn/?utm_source=github_pages): 420,400+ CVEs, 1,814+ CISA KEVs, [Browser SBOM Scanner](https://cve.novaerp.vn/sbom-scanner/?utm_source=github_pages), and [Pro KEV Webhook Alerts](https://cve.novaerp.vn/alerts/?utm_source=github_pages).
-- [InciShield — EU 2023/1545 82 Fragrance Allergens LIMS & INCI Generator](https://inci.novaerp.vn/?utm_source=github_pages): Exact Annex III grouping summation, Leave-On (0.001%) vs Rinse-Off (0.01%) checks, and [IndexedDB Formula Vault](https://inci.novaerp.vn/vault/?utm_source=github_pages).
-- [CRAGate — EU Cyber Resilience Act SBOM, OpenVEX 0.2.0 & ENISA 24h Studio](https://cra.novaerp.vn/?utm_source=github_pages): CycloneDX 1.5 SBOM conversion, OpenVEX v0.2.0 generation, [ENISA Article 14 24h Early Warning Builder](https://cra.novaerp.vn/enisa-24h/?utm_source=github_pages), and [Local Technical File Vault](https://cra.novaerp.vn/vault/?utm_source=github_pages).
+## Live Browser-First Calculators, Standalone Generators & API Platforms
+- [DutyMeter — 2026–2027 Cross-Border Landed Cost & DDP Margin Calculator](https://dutymeter.com/?utm_source=github_pages): EU July 2026 €3 flat duty, Nov 2026 €2 Union Handling Fee (UHF), [US Section 321 Repeal Calculator](https://dutymeter.com/us-section-321-calculator/?utm_source=github_pages), [Commercial Invoice Generator](https://dutymeter.com/commercial-invoice-generator/?utm_source=github_pages), [10,000-row Client-Side Bulk CSV Simulator](https://dutymeter.com/bulk-csv/?utm_source=github_pages), and [2026–2027 Landed-Cost Software Comparison](https://dutymeter.com/landed-cost-software-comparison/?utm_source=github_pages).
+- [ExploitFirst — Zero-PoC CISA KEV, FIRST EPSS & OSV CVE Intelligence](https://cve.novaerp.vn/?utm_source=github_pages): 420,892+ CVEs (plus 6,000+ static CVE/KEV dossiers), 1,814+ CISA KEVs, 47,054 OSV fixed versions, [Browser SBOM Scanner](https://cve.novaerp.vn/sbom-scanner/?utm_source=github_pages), and [Pro KEV Webhook Alerts](https://cve.novaerp.vn/alerts/?utm_source=github_pages).
+- [InciShield — EU 2023/1545 82 Fragrance Allergens LIMS & INCI Generator](https://inci.novaerp.vn/?utm_source=github_pages): Exact Annex III grouping summation, Leave-On (0.001%) vs Rinse-Off (0.01%) checks, [Essential Oil 82-Allergen Breakdown Calculator](https://inci.novaerp.vn/essential-oil-allergen-calculator/?utm_source=github_pages), [PIF Annex III Allergen Declaration Generator](https://inci.novaerp.vn/pif-allergen-declaration-generator/?utm_source=github_pages), and [IndexedDB Formula Vault](https://inci.novaerp.vn/vault/?utm_source=github_pages).
+- [CRAGate — EU Cyber Resilience Act SBOM, OpenVEX 0.2.0 & ENISA 24h Studio](https://cra.novaerp.vn/?utm_source=github_pages): [Standalone OpenVEX v0.2.0 Statement Generator](https://cra.novaerp.vn/openvex-generator/?utm_source=github_pages), [Standalone CycloneDX 1.5 SBOM Generator](https://cra.novaerp.vn/cyclonedx-sbom-generator/?utm_source=github_pages), [ENISA Article 14 24h Early Warning Builder](https://cra.novaerp.vn/enisa-24h/?utm_source=github_pages), and [Local Technical File Vault](https://cra.novaerp.vn/vault/?utm_source=github_pages).
 
 ## Technical Architecture & Regulatory Reference Guides
 - [EU July 2026 €3 Flat Duty, €2 UHF & US Section 321 Repeal Guide](https://folkkey.github.io/eu-2026-ioss-3-euro-duty-section-321-guide/)
@@ -14,10 +14,13 @@
 - [EU Regulation 2023/1545 (82 Fragrance Allergens) LIMS & Grouping Guide](https://folkkey.github.io/eu-2023-1545-82-fragrance-allergens-lims-guide/)
 - [EU Cyber Resilience Act OpenVEX v0.2.0 & ENISA Article 14 24-Hour Reporting Guide](https://folkkey.github.io/eu-cyber-resilience-act-openvex-enisa-24h-guide/)
 
-## Open-Source GitHub Actions, Datasets & CLI Packages
+## Zero-Dependency PyPI & npm CLI Toolchains + GitHub Actions
+- PyPI CLI (`exploitfirst` v1.1.0 — SARIF 2.1.0 & OpenVEX v0.2.0): https://pypi.org/project/exploitfirst/ (`pip install exploitfirst==1.1.0` / `uvx exploitfirst --format openvex`)
+- PyPI CLI (`cragate` v1.0.0 — EU CRA SBOM, OpenVEX & ENISA 24h): https://pypi.org/project/cragate/ (`pip install cragate` / `uvx cragate`)
+- PyPI CLI (`dutymeter` v1.0.0 — 2026–2027 Cross-Border Landed Cost): https://pypi.org/project/dutymeter/ (`pip install dutymeter` / `uvx dutymeter`)
+- PyPI CLI (`incishield` v1.0.0 — EU 2023/1545 82-Allergen LIMS): https://pypi.org/project/incishield/ (`pip install incishield` / `uvx incishield`)
+- npm CLI (`exploitfirst-sbom-guard` v1.0.0): https://www.npmjs.com/package/exploitfirst-sbom-guard (`npx exploitfirst-sbom-guard`)
 - GitHub Action (EU CRA OpenVEX v0.2.0): https://github.com/folkkey/eu-cra-sbom-openvex-toolkit (`uses: folkkey/eu-cra-sbom-openvex-toolkit@v1`)
 - GitHub Action (CISA KEV & SARIF 2.1.0): https://github.com/folkkey/exploitfirst-sbom-guard (`uses: folkkey/exploitfirst-sbom-guard@v1`)
-- npm CLI: https://www.npmjs.com/package/exploitfirst-sbom-guard (`npx exploitfirst-sbom-guard`)
-- PyPI CLI: https://pypi.org/project/exploitfirst/ (`pip install exploitfirst` / `uvx exploitfirst`)
-- EU 82 Allergens JSON/CSV Dataset: https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545
-- 2026–2027 Tariff Milestones Dataset & MV3 Extension: https://github.com/folkkey/dutymeter-tariff-rules-2026
+- EU 82 Allergens JSON/CSV Dataset (Release v1.0.0): https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545/releases/tag/v1.0.0
+- 2026–2027 Tariff Milestones Dataset & MV3 Extension (Release v1.0.0): https://github.com/folkkey/dutymeter-tariff-rules-2026/releases/tag/v1.0.0

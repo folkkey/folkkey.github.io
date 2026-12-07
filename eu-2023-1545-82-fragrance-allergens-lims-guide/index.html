@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EU Regulation 2023/1545 (82 Fragrance Allergens) LIMS &amp; Grouping Algorithm Guide</title>
+  <meta name="description" content="Engineering and regulatory chemistry reference for Commission Regulation (EU) 2023/1545: implementing 82 Annex III fragrance allergen grouping rules, 10 ppm Leave-On vs 100 ppm Rinse-Off math, and local IndexedDB PIF vaults." />
+  <link rel="canonical" href="https://folkkey.github.io/eu-2023-1545-82-fragrance-allergens-lims-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="EU Regulation 2023/1545 (82 Fragrance Allergens) LIMS &amp; Grouping Algorithm Guide" />
+  <meta property="og:description" content="Avoid CAS-before-grouping summation bugs and IEEE-754 threshold drift when generating EU 2023/1545 cosmetic INCI labels and PIF Annex III tables." />
+  <meta property="og:url" content="https://folkkey.github.io/eu-2023-1545-82-fragrance-allergens-lims-guide/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Engineering Hub", "item": "https://folkkey.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "EU 2023/1545 82 Fragrance Allergens LIMS Guide", "item": "https://folkkey.github.io/eu-2023-1545-82-fragrance-allergens-lims-guide/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "EU Regulation 2023/1545 (82 Fragrance Allergens) LIMS & Grouping Algorithm Guide",
+        "url": "https://folkkey.github.io/eu-2023-1545-82-fragrance-allergens-lims-guide/",
+        "author": { "@type": "Organization", "name": "FolkKey Open RegTech Suite" },
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "description": "Deterministic LIMS algorithm design and worked cosmetic chemistry math for Commission Regulation (EU) 2023/1545 Annex III allergen labeling."
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">FK</span>
+        <span>FolkKey Engineering Hub</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Suite Home</a>
+        <a href="https://inci.novaerp.vn/?utm_source=github_pages">InciShield Calculator</a>
+        <a href="https://inci.novaerp.vn/vault/?utm_source=github_pages">Formula Vault</a>
+        <a href="https://inci.novaerp.vn/directory/?utm_source=github_pages">82-Allergen Directory</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <article class="prose">
+    <div class="breadcrumb">
+      <a href="/">FolkKey Engineering Hub</a> / EU 2023/1545 82 Fragrance Allergens LIMS Guide
+    </div>
+    <span class="eyebrow">Cosmetic Regulatory Chemistry &amp; LIMS Architecture</span>
+    <h1>Commission Regulation (EU) 2023/1545: 82 Fragrance Allergens LIMS &amp; Grouping Engineering Guide</h1>
+
+    <p>
+      <strong>Commission Regulation (EU) 2023/1545</strong>—amending Annex III to Regulation (EC) No 1223/2009—expanded mandatory on-pack cosmetic INCI fragrance allergen disclosure from the historic 26 substances to <strong>82 Annex III entries</strong> (adding 56 new allergens, including 28 natural essential oils/absolutes and multi-isomer chemical groups). Crucially, the first statutory transition milestone—<strong>July 31, 2026</strong> for all new cosmetic products placed on the EU/EEA market—is <strong>already in active enforcement</strong>, while legacy non-compliant stock must be withdrawn from retail shelves by <strong>July 31, 2028</strong>.
+    </p>
+
+    <div class="callout">
+      <strong>100% Browser-Local 82-Allergen Calculator &amp; Formula Vault</strong>
+      Compute grouped Annex III concentrations and PIF CSV audit tables without uploading proprietary formulas in <a href="https://inci.novaerp.vn/?utm_source=github_pages">InciShield 82-Allergen Studio</a>, store multi-SKU formulations privately inside your browser's <a href="https://inci.novaerp.vn/vault/?utm_source=github_pages">IndexedDB Formula Vault</a>, or browse CAS/EC numbers across all 82 substances in the <a href="https://inci.novaerp.vn/directory/?utm_source=github_pages">Annex III Directory</a>.
+    </div>
+
+    <h2>1. The #1 LIMS &amp; Spreadsheet Failure Mode: Evaluating CAS Rows Before Grouping</h2>
+    <p>
+      Under legacy 26-allergen spreadsheets, formulators typically matched one CAS number to one INCI name. Regulation (EU) 2023/1545 introduced <strong>consolidated Annex III grouping names</strong> where multiple distinct CAS isomers, stereoisomers, and botanical species must be summed together under a single standardized INCI group name <em>before</em> testing against the statutory disclosure threshold:
+    </p>
+    <ul>
+      <li><strong>Leave-On Cosmetics</strong> (creams, serums, perfumes, deodorants, lip balms): Must declare on-pack when grouped concentration strictly exceeds <strong><code>0.001%</code> w/w (<code>10 ppm</code>)</strong>.</li>
+      <li><strong>Rinse-Off Cosmetics</strong> (shampoos, cleansers, body washes, soaps): Must declare on-pack when grouped concentration strictly exceeds <strong><code>0.01%</code> w/w (<code>100 ppm</code>)</strong>.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Official Annex III Grouping Name</th>
+            <th>Annex III Ref</th>
+            <th>Aggregated CAS Constituents / Species Included</th>
+            <th>Common Multi-Source Trap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Pinene</code></td>
+            <td>Annex III/371</td>
+            <td>&alpha;-Pinene (<code>80-56-8</code>, <code>7785-70-8</code>), &beta;-Pinene (<code>127-91-3</code>, <code>18172-67-3</code>)</td>
+            <td>0.0006% &alpha;-Pinene from Rosemary + 0.0006% &beta;-Pinene from Lemon Peel = <strong>0.0012%</strong> (&gt; 10 ppm Leave-On trigger!).</td>
+          </tr>
+          <tr>
+            <td><code>Terpineol</code></td>
+            <td>Annex III/343</td>
+            <td>&alpha;-Terpineol (<code>98-55-5</code>), Terpineol mixture (<code>8000-41-7</code>), 4-Terpineol / isomers</td>
+            <td>Split across Lavender oil, Tea Tree / Eucalyptus traces, and synthetic lilac bases.</td>
+          </tr>
+          <tr>
+            <td><code>Rose Ketones</code></td>
+            <td>Annex III/157</td>
+            <td>&alpha;-Damascone, &beta;-Damascone (<code>23726-92-3</code>), &delta;-Damascone, Damascenone (<code>23696-85-7</code>)</td>
+            <td>Individual damascone isomers each sit at 4 ppm, but combined <code>Rose Ketones</code> reach 14 ppm.</td>
+          </tr>
+          <tr>
+            <td><code>Citrus Aurantium Peel Oil</code></td>
+            <td>Annex III/351</td>
+            <td>Sweet Orange (<em>Citrus sinensis</em>, <code>8028-48-6</code>) + Bitter Orange (<em>Citrus aurantium</em>, <code>68916-04-1</code>)</td>
+            <td>Blending Sweet Orange and Bitter Orange peel oils requires summing both into <code>Citrus Aurantium Peel Oil</code>.</td>
+          </tr>
+          <tr>
+            <td><code>Lavandula Oil/Extract</code></td>
+            <td>Annex III/360</td>
+            <td><em>Lavandula angustifolia</em> (<code>8000-28-0</code>), Lavandin (<em>L. hybrida</em>, <code>91722-69-9</code>), Spike Lavender</td>
+            <td>Both the whole botanical oil AND its constituent <code>Linalool</code> + <code>Linalyl Acetate</code> + <code>Camphor</code> must be evaluated!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Deterministic Fixed-Point LIMS Aggregation Algorithm</h2>
+    <p>
+      In JavaScript and Python floating-point arithmetic (IEEE-754 double precision), multiplying percentages like <code>0.2 * 0.005</code> or summing <code>0.0004 + 0.0006</code> frequently yields artifacts such as <code>0.0010000000000000002</code>. Because EU Regulation 1223/2009 specifies a <strong>strict inequality</strong> ("presence must be indicated when its concentration <em>exceeds</em> 0.001% in leave-on products"), naive floating-point comparison falsely flags exact 10.000 ppm boundaries. Converting percentages to integer <strong>parts-per-billion (1% = 10,000,000 ppb)</strong> makes LIMS evaluation 100% deterministic:
+    </p>
+
+    <pre><code>// Integer Parts-Per-Billion (ppb) Annex III Grouping Engine (1% w/w = 10,000,000 ppb)
+const THRESHOLD_PPB = {
+  leave_on: 10_000,   // 0.001% w/w = 10 ppm = 10,000 ppb
+  rinse_off: 100_000, // 0.01%  w/w = 100 ppm = 100,000 ppb
+};
+
+export function evaluateAnnexIiiFormula(rawLines, casToGroupMap, productType = "leave_on") {
+  const groupedPpb = new Map(); // groupInciName -> integer ppb
+
+  for (const raw of rawLines) {
+    // raw.dosagePct: % w/w of raw material in finished formula (e.g., 0.50%)
+    for (const sub of raw.sdsConstituents) {
+      const groupInfo = casToGroupMap.get(sub.cas) || casToGroupMap.get(sub.substanceId);
+      if (!groupInfo) continue;
+
+      // Contribution % = (dosagePct * constituentPctInRaw) / 100
+      // In ppb: dosagePct * constituentPctInRaw * 100,000
+      const contributionPpb = Math.round(raw.dosagePct * sub.pctInRaw * 100_000);
+      const prev = groupedPpb.get(groupInfo.groupingLabel) || 0;
+      groupedPpb.set(groupInfo.groupingLabel, prev + contributionPpb);
+    }
+  }
+
+  const limitPpb = THRESHOLD_PPB[productType];
+  return Array.from(groupedPpb.entries())
+    .map(([groupingLabel, totalPpb]) => ({
+      groupingLabel,
+      finalPct: (totalPpb / 10_000_000).toFixed(6),
+      ppm: (totalPpb / 1_000).toFixed(2),
+      mustDeclareOnInciLabel: totalPpb &gt; limitPpb, // Strict inequality per Annex III
+    }))
+    .sort((a, b) => Number(b.finalPct) - Number(a.finalPct));
+}</code></pre>
+
+    <h2>3. Dual Disclosure of Whole Essential Oils and Constituent Terpenes</h2>
+    <p>
+      A frequent question during EU Responsible Person (RP) and Safety Assessor CPSR reviews under <a href="https://inci.novaerp.vn/guides/?utm_source=github_pages">Regulation 2023/1545 Playbooks</a> is whether adding <code>0.40%</code> <em>Lavandula angustifolia</em> essential oil to a leave-on face cream requires declaring only <code>Lavandula Oil/Extract</code> or also its natural constituents. Under Annex III, <strong>both</strong> apply independently:
+    </p>
+    <ol>
+      <li><code>Lavandula Oil/Extract</code> (Annex III/360) is present at <code>0.4000%</code> (&gt; <code>0.001%</code>) &rarr; <strong>Declare</strong>.</li>
+      <li><code>Linalyl Acetate</code> (~38% of lavender oil = <code>0.1520%</code> final) and <code>Linalool</code> (~32% = <code>0.1280%</code> final) both exceed <code>0.001%</code> &rarr; <strong>Declare</strong>.</li>
+      <li>Minor constituents such as <code>Beta-Caryophyllene</code> (~3.5% = <code>0.0140%</code>), <code>Terpineol</code> (~1.2% = <code>0.0048%</code>), and <code>Camphor</code> (~0.5% = <code>0.0020%</code>) also exceed <code>0.001%</code> &rarr; <strong>Declare</strong>.</li>
+    </ol>
+
+    <h2>4. Worked Audit Example: Multi-Botanical Leave-On Facial Serum</h2>
+    <p>
+      Consider a leave-on botanical facial serum dosed with <code>0.15%</code> <em>Citrus Aurantium Peel Oil</em> (containing 92% Limonene, 1.2% Pinene, and 0.8% Citral) blended with <code>0.10%</code> <em>Pinus Mugo</em> leaf oil (containing 45% Pinene and 6% Limonene). If a legacy spreadsheet checks Pinene separately per ingredient, Sweet Orange contributes <code>0.0018%</code> while a lower-dose citrus trace at <code>0.05%</code> would contribute <code>0.0006%</code> (appearing compliant alone). Under grouped Annex III summation, total <code>Limonene</code> equals <code>0.1380% + 0.0060% = 0.1440%</code>, total <code>Pinene</code> equals <code>0.0018% + 0.0450% = 0.0468%</code>, total <code>Citral</code> equals <code>0.0012%</code> (12 ppm &gt; 10 ppm), plus both whole extracts (<code>Citrus Aurantium Peel Oil</code> at <code>0.1500%</code> and <code>Pinus Mugo</code> at <code>0.1000%</code>)—requiring five distinct Annex III INCI label declarations after <code>Parfum</code>.
+    </p>
+
+    <h2>5. Protecting Cosmetic Trade Secrets with IndexedDB Formula Vaults</h2>
+    <p>
+      Exact fragrance base percentages and multi-supplier botanical blends represent core intellectual property for independent beauty brands and contract manufacturers. Rather than storing proprietary BOMs on multi-tenant cloud databases, <a href="https://inci.novaerp.vn/vault/?utm_source=github_pages">InciShield Local Formula Vault</a> persists formulations inside local browser <code>IndexedDB</code> with portable JSON backup/restore, instant <a href="https://inci.novaerp.vn/timeline-2026-2028/?utm_source=github_pages">2026–2028 transition audit checks</a>, and one-click RFC 4180 PIF Annex III CSV export backed by the open MIT dataset at <a href="https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545"><code>folkkey/eu-cosmetics-82-allergens-2023-1545</code></a>.
+    </p>
+  </article>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Part of the <a href="/">FolkKey 2026–2027 Compliance &amp; Cross-Border Engineering Suite</a> ·
+        Live 82-Allergen Calculator: <a href="https://inci.novaerp.vn/?utm_source=github_pages">inci.novaerp.vn</a> ·
+        Open Dataset: <a href="https://github.com/folkkey/eu-cosmetics-82-allergens-2023-1545">folkkey/eu-cosmetics-82-allergens-2023-1545</a>
+      </p>
+    </div>
+  </footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

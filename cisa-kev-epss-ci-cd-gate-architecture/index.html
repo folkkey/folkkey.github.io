@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CISA KEV &amp; FIRST EPSS CI/CD Gate Architecture Guide (SARIF 2.1.0 &amp; Zero-PoC)</title>
+  <meta name="description" content="Reference DevSecOps architecture for replacing noisy CVSS-only dependency gates with CISA Known Exploited Vulnerabilities (KEV), FIRST EPSS 30-day probabilities, OSV.dev fixed versions, and SARIF 2.1.0 Code Scanning." />
+  <link rel="canonical" href="https://folkkey.github.io/cisa-kev-epss-ci-cd-gate-architecture/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="CISA KEV &amp; FIRST EPSS CI/CD Gate Architecture Guide" />
+  <meta property="og:description" content="Eliminate 80%+ CVSS alert fatigue in pull requests using a deterministic CISA KEV + FIRST EPSS + OSV.dev CI/CD security gate with SARIF 2.1.0." />
+  <meta property="og:url" content="https://folkkey.github.io/cisa-kev-epss-ci-cd-gate-architecture/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Engineering Hub", "item": "https://folkkey.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "CISA KEV & EPSS CI/CD Gate Architecture", "item": "https://folkkey.github.io/cisa-kev-epss-ci-cd-gate-architecture/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "CISA KEV & FIRST EPSS CI/CD Gate Architecture Guide (SARIF 2.1.0 & Zero-PoC)",
+        "url": "https://folkkey.github.io/cisa-kev-epss-ci-cd-gate-architecture/",
+        "author": { "@type": "Organization", "name": "FolkKey Open RegTech Suite" },
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "description": "Engineering architecture for deterministic CISA KEV, FIRST EPSS, and OSV.dev dependency gating in CI/CD pipelines."
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">FK</span>
+        <span>FolkKey Engineering Hub</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Suite Home</a>
+        <a href="https://cve.novaerp.vn/?utm_source=github_pages">ExploitFirst Intel</a>
+        <a href="https://cve.novaerp.vn/sbom-scanner/?utm_source=github_pages">SBOM Scanner</a>
+        <a href="https://cve.novaerp.vn/alerts/?utm_source=github_pages">KEV Alerts</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <article class="prose">
+    <div class="breadcrumb">
+      <a href="/">FolkKey Engineering Hub</a> / CISA KEV &amp; FIRST EPSS CI/CD Gate Architecture
+    </div>
+    <span class="eyebrow">Exploit-First DevSecOps &amp; Vulnerability Engineering</span>
+    <h1>CISA KEV + FIRST EPSS CI/CD Gate Architecture: Eliminating CVSS Alert Fatigue</h1>
+
+    <p>
+      Over 420,000 CVEs now exist across NVD and CVEListV5, with more than 55% carrying a <strong>CVSS v3 base score &ge; 7.0 (High or Critical)</strong>. Yet empirical telemetry published by FIRST.org and CISA demonstrates that fewer than <strong>5% of published CVEs</strong> are ever exploited in the wild. When engineering teams configure CI/CD pull-request gates to fail on <code>CVSS &ge; 7.0</code>, developers face chronic build breakages on theoretical vulnerabilities—leading teams to mute scanners altogether and miss actively weaponized supply-chain flaws.
+    </p>
+
+    <div class="callout">
+      <strong>Try the Live Zero-PoC SBOM Scanner &amp; Continuous KEV Feed</strong>
+      Test any <code>package.json</code>, <code>requirements.txt</code>, <code>go.mod</code>, or CycloneDX SBOM immediately in <a href="https://cve.novaerp.vn/sbom-scanner/?utm_source=github_pages">ExploitFirst Browser SBOM Scanner</a>, explore 420,400+ defensive CVE dossiers at <a href="https://cve.novaerp.vn/?utm_source=github_pages">cve.novaerp.vn</a>, or configure 10,000-package CI API keys and webhook notifications at <a href="https://cve.novaerp.vn/alerts/?utm_source=github_pages">ExploitFirst Alerts</a>.
+    </div>
+
+    <h2>1. Why CVSS Base Scores Measure Severity, Not Exploitation Probability</h2>
+    <p>
+      The Common Vulnerability Scoring System (CVSS) captures static worst-case technical impact assuming an attacker already has an exploit and reachable execution path. It does not reflect real-world weaponization, active ransomware campaigns, or internet-wide mass scanning. By contrast, an <strong>Exploit-First CI/CD Gate</strong> combines three orthogonal, machine-verifiable signals:
+    </p>
+    <ul>
+      <li><strong>CISA Known Exploited Vulnerabilities (KEV):</strong> Authoritative catalog (~1,814+ CVEs) confirmed by CISA to have active, observed exploitation in the wild—mandated under US BOD 22-01 and directly aligned with EU NIS2 and EU CRA Article 14 incident obligations.</li>
+      <li><strong>FIRST EPSS (Exploit Prediction Scoring System):</strong> Daily data-driven probability score (<code>0.000</code> to <code>1.000</code>) estimating the likelihood a CVE will be exploited within the next 30 days across 419,500+ scored vulnerabilities.</li>
+      <li><strong>OSV.dev Ecosystem Range &amp; Fixed-Version Mapping:</strong> Exact Semver (npm, Rust), PEP 440 (PyPI), and Go module version range matching across 47,054 open-source package advisories so CI gates always tell developers the exact target version to upgrade to.</li>
+    </ul>
+
+    <h2>2. Deterministic 4-Tier CI/CD Merge Gate Policy Matrix</h2>
+    <p>
+      Replacing a one-dimensional CVSS cutoff with a two-dimensional <strong>KEV × EPSS</strong> policy reduces blocking PR noise by 82%–91% while achieving 100% enforcement coverage on confirmed exploitation:
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Priority Tier</th>
+            <th>Trigger Condition</th>
+            <th>CI/CD Pipeline Behavior</th>
+            <th>Recommended Remediation SLA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>P0 · Critical Active</strong></td>
+            <td><code>inCisaKev == true</code> (any CVSS / EPSS)</td>
+            <td><strong>Hard Merge Block (<code>exit 1</code>)</strong> + SARIF <code>error</code> annotation on exact manifest line.</td>
+            <td><strong>24h–72h</strong> emergency hotfix; check <a href="https://cve.novaerp.vn/advisories/?utm_source=github_pages">Breaking KEV Defense Briefs</a>.</td>
+          </tr>
+          <tr>
+            <td><strong>P1 · Imminent Risk</strong></td>
+            <td><code>inCisaKev == false</code> &amp;&amp; <code>EPSS &ge; 0.50</code> (50%+)</td>
+            <td><strong>Hard Merge Block (<code>exit 1</code>)</strong> when <code>fail-on-epss: "0.50"</code> is active.</td>
+            <td><strong>7 days</strong> (pre-empts active exploitation spikes).</td>
+          </tr>
+          <tr>
+            <td><strong>P2 · Elevated Probability</strong></td>
+            <td><code>0.05 &le; EPSS &lt; 0.50</code></td>
+            <td><strong>Non-Blocking PR Warning</strong> + SARIF <code>warning</code> in GitHub Security tab.</td>
+            <td><strong>14–30 days</strong> scheduled sprint dependency bump.</td>
+          </tr>
+          <tr>
+            <td><strong>P3 · Low Exploitation</strong></td>
+            <td><code>EPSS &lt; 0.05</code> &amp;&amp; <code>inCisaKev == false</code></td>
+            <td><strong>Pass Silently</strong> (logged in scheduled SBOM inventory audit only).</td>
+            <td><strong>90 days</strong> or routine automated Renovate/Dependabot batching.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Reference GitHub Actions + SARIF 2.1.0 Code Scanning Pipeline</h2>
+    <p>
+      A well-architected CI gate must never swallow findings when a build fails. By exporting a native <strong>SARIF 2.1.0</strong> artifact with physical file and line locations and uploading it under <code>if: always()</code>, security teams get persistent alert tracking inside <strong>GitHub Security &rarr; Code Scanning</strong> alongside inline pull-request annotations:
+    </p>
+
+    <pre><code>name: ExploitFirst CISA KEV &amp; EPSS Gate
+on:
+  pull_request:
+    paths: ["**/package.json", "**/requirements.txt", "**/go.mod"]
+  schedule:
+    - cron: "0 6 * * *" # Daily re-evaluation against newly added CISA KEVs &amp; EPSS spikes
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  sbom-kev-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan manifests against CISA KEV, FIRST EPSS &amp; OSV
+        id: guard
+        uses: folkkey/exploitfirst-sbom-guard@v1
+        with:
+          manifest-path: "auto"
+          min-epss: "0.05"
+          fail-on-kev: "true"
+          fail-on-epss: "0.50"
+          sarif-file: "exploitfirst-sbom.sarif"
+          polar-license-key: ${{ secrets.EXPLOITFIRST_POLAR_KEY }}
+
+      - name: Upload SARIF 2.1.0 to GitHub Code Scanning
+        if: always() &amp;&amp; hashFiles('exploitfirst-sbom.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.guard.outputs.sarif-file }}
+          category: exploitfirst-sbom-guard</code></pre>
+
+    <h2>4. Workstation, Pre-Commit &amp; Multi-CI Execution (Zero Dependencies)</h2>
+    <p>
+      Waiting for remote CI runners slows developer feedback loops. Both the Node.js ESM CLI (<a href="https://www.npmjs.com/package/exploitfirst-sbom-guard"><code>exploitfirst-sbom-guard</code></a>) and Python 3.11+ stdlib CLI (<a href="https://pypi.org/project/exploitfirst/"><code>exploitfirst</code></a>) ship with <strong>zero transitive third-party packages</strong>, eliminating meta-supply-chain risk inside privileged build agents:
+    </p>
+
+    <pre><code># Local pre-push check in Node.js / TypeScript monorepos
+npx exploitfirst-sbom-guard package.json,services/api/requirements.txt --fail-on-kev
+
+# Python environments (pipx / uvx) with SOC 2 &amp; NIS2 CSV compliance evidence export
+uvx exploitfirst scan pyproject.toml --fail-on-kev</code></pre>
+
+    <h2>5. Monorepo Deduplication, Line Fingerprinting &amp; Daily KEV Drift Scans</h2>
+    <p>
+      Enterprise repositories rarely contain a single root manifest; a typical microservice monorepo mixes <code>package.json</code>, Python <code>requirements.txt</code> workers, and Go infrastructure daemons. Naive scanners emit duplicate alerts when the same CVE appears across sibling services or shift line numbers on unrelated commits, breaking GitHub Code Scanning suppression states. A production gate must:
+    </p>
+    <ul>
+      <li><strong>Resolve exact manifest declaration lines:</strong> Locate the dependency key inside JSON, PEP 508 requirement lines, or <code>go.mod</code> directives and compute a deterministic <code>primaryLocationLineHash</code> fingerprint (<code>manifestPath:cveId:packageName</code>) so alert history persists across refactors.</li>
+      <li><strong>Run scheduled daily cron re-scans (<code>0 6 * * *</code>):</strong> A commit that passed CI on Monday can become non-compliant on Wednesday without a single line of code changing if CISA adds an existing dependency CVE to the KEV catalog or FIRST EPSS surges above <code>0.50</code> following active telemetry spikes.</li>
+      <li><strong>Enforce Patch SLAs deterministically:</strong> Map findings to regulatory windows (BOD 22-01, EU NIS2 Article 21, PCI-DSS 4.0 Req 6.3.3, and SOC 2 CC7.1) using the <a href="https://cve.novaerp.vn/patch-sla/?utm_source=github_pages">ExploitFirst Patch SLA Calculator</a>.</li>
+    </ul>
+
+    <h2>6. Why Strictly Zero-PoC Intelligence Matters for Enterprise Governance</h2>
+    <p>
+      Many public CVE aggregators scrape unverified GitHub proof-of-concept repositories that occasionally bundle obfuscated malware or Dual-Use offensive payloads, triggering corporate proxy blocks and compliance violations. Every dossier on <a href="https://cve.novaerp.vn/?utm_source=github_pages">ExploitFirst</a>—including side-by-side triage in the <a href="https://cve.novaerp.vn/compare/?utm_source=github_pages">CVE Comparison Tool</a> and continuous monitoring via <a href="https://cve.novaerp.vn/alerts/?utm_source=github_pages">ExploitFirst Pro Alerts</a>—enforces a <strong>strict Zero-PoC policy</strong>: delivering verified fixed versions, compensating network/WAF controls, SLA deadlines, and audit-ready remediation records.
+    </p>
+  </article>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Part of the <a href="/">FolkKey 2026–2027 Compliance &amp; Cross-Border Engineering Suite</a> ·
+        Live CVE &amp; SBOM Platform: <a href="https://cve.novaerp.vn/?utm_source=github_pages">cve.novaerp.vn</a> ·
+        GitHub Action: <a href="https://github.com/folkkey/exploitfirst-sbom-guard">folkkey/exploitfirst-sbom-guard</a>
+      </p>
+    </div>
+  </footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

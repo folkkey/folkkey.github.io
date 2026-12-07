@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://folkkey.github.io/sitemap.xml

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EU Cyber Resilience Act (2024/2847) OpenVEX v0.2.0 &amp; ENISA 24-Hour Reporting Engineering Guide</title>
+  <meta name="description" content="Technical engineering guide to Regulation (EU) 2024/2847 (EU Cyber Resilience Act): CycloneDX 1.5 SBOMs, OpenVEX v0.2.0 exploitability justifications, Annex III/IV classification, and Article 14 ENISA 24h/72h/14d reporting." />
+  <link rel="canonical" href="https://folkkey.github.io/eu-cyber-resilience-act-openvex-enisa-24h-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="EU Cyber Resilience Act OpenVEX v0.2.0 &amp; ENISA 24h Reporting Guide" />
+  <meta property="og:description" content="Automate EU CRA Annex I SBOMs, OpenVEX v0.2.0 statements, and Article 14 ENISA 24-hour early-warning workflows in CI/CD and browser-local vaults." />
+  <meta property="og:url" content="https://folkkey.github.io/eu-cyber-resilience-act-openvex-enisa-24h-guide/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Engineering Hub", "item": "https://folkkey.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "EU CRA OpenVEX v0.2.0 & ENISA 24h Guide", "item": "https://folkkey.github.io/eu-cyber-resilience-act-openvex-enisa-24h-guide/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "EU Cyber Resilience Act (2024/2847) OpenVEX v0.2.0 & ENISA 24-Hour Reporting Engineering Guide",
+        "url": "https://folkkey.github.io/eu-cyber-resilience-act-openvex-enisa-24h-guide/",
+        "author": { "@type": "Organization", "name": "FolkKey Open RegTech Suite" },
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "description": "Engineering implementation blueprint for EU Cyber Resilience Act SBOMs, OpenVEX v0.2.0 justifications, and Article 14 ENISA 24h reporting."
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">FK</span>
+        <span>FolkKey Engineering Hub</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Suite Home</a>
+        <a href="https://cra.novaerp.vn/?utm_source=github_pages">CRAGate Studio</a>
+        <a href="https://cra.novaerp.vn/enisa-24h/?utm_source=github_pages">ENISA 24h Builder</a>
+        <a href="https://cra.novaerp.vn/vault/?utm_source=github_pages">CRA Vault</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <article class="prose">
+    <div class="breadcrumb">
+      <a href="/">FolkKey Engineering Hub</a> / EU CRA OpenVEX v0.2.0 &amp; ENISA 24h Guide
+    </div>
+    <span class="eyebrow">Regulation (EU) 2024/2847 · Technical File &amp; Incident Engineering</span>
+    <h1>EU Cyber Resilience Act (CRA): OpenVEX v0.2.0 &amp; ENISA Article 14 24-Hour Reporting Guide</h1>
+
+    <p>
+      <strong>Regulation (EU) 2024/2847 (the EU Cyber Resilience Act)</strong> establishes binding horizontal cybersecurity requirements for virtually every commercial software application, firmware image, and connected hardware device ("products with digital elements") made available on the European Union market. While full CE-marking and Annex I conformity take effect on <strong>December 11, 2027</strong>, <strong>Article 14 mandatory reporting of actively exploited vulnerabilities and severe incidents to ENISA and national CSIRTs entered into force on September 11, 2026</strong>—making automated SBOM-to-VEX triage an immediate operational requirement for global software vendors.
+    </p>
+
+    <div class="callout">
+      <strong>Interactive Browser-RAM EU CRA Studio &amp; ENISA 24h Dossier Builder</strong>
+      Convert manifests into CycloneDX 1.5 SBOMs and OpenVEX v0.2.0 JSON in <a href="https://cra.novaerp.vn/?utm_source=github_pages">CRAGate Studio</a>, compute statutory UTC deadlines in the <a href="https://cra.novaerp.vn/enisa-24h/?utm_source=github_pages">ENISA Article 14 24h Early Warning Builder</a>, determine conformity modules via the <a href="https://cra.novaerp.vn/classifier/?utm_source=github_pages">Annex III/IV Product Classifier</a>, and archive Annex VII snapshots locally in <a href="https://cra.novaerp.vn/vault/?utm_source=github_pages">CRAGate Technical File Vault</a>.
+    </div>
+
+    <h2>1. Article 14 Three-Stage ENISA &amp; CSIRT Reporting Pipeline</h2>
+    <p>
+      Under <strong>Article 14(1) and 14(2)</strong> of Regulation (EU) 2024/2847, whenever a manufacturer becomes aware of an <em>actively exploited vulnerability</em> contained in a product with digital elements placed on the EU market, three strict statutory clocks start ticking simultaneously via the ENISA Single Reporting Platform:
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Statutory Deadline</th>
+            <th>CRA Legal Basis</th>
+            <th>Required Submission Payload</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>T + 24 Hours</strong><br />(Early Warning)</td>
+            <td>Article 14(2)(a)</td>
+            <td>Indicate that an actively exploited vulnerability exists, identify affected EU Member States (if known), and state whether cross-border propagation is suspected—strictly without delaying containment.</td>
+          </tr>
+          <tr>
+            <td><strong>T + 72 Hours</strong><br />(Vulnerability Notification)</td>
+            <td>Article 14(2)(b)</td>
+            <td>Provide general product &amp; component metadata (PURL / CycloneDX coordinates), nature of the exploitability vector, interim compensating mitigations, and user notification posture.</td>
+          </tr>
+          <tr>
+            <td><strong>T + 14 Days</strong><br />(Final Report)</td>
+            <td>Article 14(2)(c)</td>
+            <td>Submitted no later than 14 days <em>after a corrective or mitigating measure is available</em>: root-cause summary, fixed release version, CVE identifier, and patch distribution status.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Why SBOMs Require OpenVEX v0.2.0 to Satisfy Annex I Part I (2)(a)</h2>
+    <p>
+      <strong>Annex I Part II (1)</strong> obligates manufacturers to draw up a machine-readable Software Bill of Materials (SBOM) covering at least top-level dependencies (typically in <strong>CycloneDX 1.5+</strong> or SPDX 2.3). Meanwhile, <strong>Annex I Part I (2)(a)</strong> mandates that products be placed on the market <em>"without known exploitable vulnerabilities."</em>
+    </p>
+    <p>
+      In modern Node.js, Python, Go, Rust, or Java containers, raw SBOM scanners regularly flag dozens of transitive CVEs whose vulnerable functions are never compiled, imported, or exposed to untrusted input. Shipping a raw SBOM with unaddressed CVE matches creates an audit liability inside your <strong>Annex VII Technical Documentation</strong> unless accompanied by a machine-readable <strong>OpenVEX v0.2.0</strong> document recording one of the five standardized <code>not_affected</code> justifications (or an explicit <code>affected</code> remediation plan):
+    </p>
+    <ul>
+      <li><code>component_not_present</code> — Vulnerable sub-package was stripped during tree-shaking or multi-stage container build.</li>
+      <li><code>vulnerable_code_not_present</code> — Vulnerable module or optional feature flag was excluded at compile time.</li>
+      <li><code>vulnerable_code_not_in_execute_path</code> — Affected function is never invoked by the application call graph.</li>
+      <li><code>vulnerable_code_cannot_be_controlled_by_adversary</code> — Input to the affected routine comes exclusively from trusted static configuration.</li>
+      <li><code>inline_mitigations_already_exist</code> — Enforced sandboxing, ingress protocol filtering, or runtime seccomp/WAF controls prevent exploitation.</li>
+    </ul>
+
+    <pre><code>{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://cra.novaerp.vn/vex/eu-edge-controller/2026-12-07-release",
+  "author": "Security Engineering &lt;psirt@example.eu&gt;",
+  "role": "EU CRA Annex VII Technical File Attestation",
+  "timestamp": "2026-12-07T06:00:00Z",
+  "version": 1,
+  "tooling": "CRAGate OpenVEX v0.2.0 Studio &amp; GitHub Action",
+  "statements": [
+    {
+      "vulnerability": {
+        "@id": "https://cve.novaerp.vn/cve/CVE-2024-45590/",
+        "name": "CVE-2024-45590"
+      },
+      "timestamp": "2026-12-07T06:00:00Z",
+      "products": [
+        {
+          "@id": "pkg:generic/example-eu/edge-controller@3.2.0",
+          "subcomponents": [{ "@id": "pkg:npm/body-parser@1.20.2" }]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "URL-encoded extended parser is disabled globally; ingress accepts strict JSON payloads only."
+    }
+  ]
+}</code></pre>
+
+    <h2>3. Automating OpenVEX v0.2.0 &amp; Article 14 Gating in GitHub Actions</h2>
+    <p>
+      To keep Annex VII Technical Files synchronized with every release tag and detect newly listed CISA KEV vulnerabilities before deployment, add the reusable <a href="https://github.com/folkkey/eu-cra-sbom-openvex-toolkit"><code>folkkey/eu-cra-sbom-openvex-toolkit@v1</code></a> composite Action to your CI workflow:
+    </p>
+
+    <pre><code>- name: EU CRA Gate — SBOM, CISA KEV &amp; OpenVEX 0.2.0
+  id: cra_gate
+  uses: folkkey/eu-cra-sbom-openvex-toolkit@v1
+  with:
+    manifest-path: "auto"
+    product-name: ${{ github.repository }}
+    fail-on-kev: "true"
+    max-epss: "0.50"
+    openvex-output: "cra-openvex.json"
+
+- name: Retain OpenVEX v0.2.0 Artifact for EU CRA Annex VII Audit
+  if: always()
+  uses: actions/upload-artifact@v4
+  with:
+    name: cra-annex-vii-openvex
+    path: cra-openvex.json</code></pre>
+
+    <h2>4. Annex III / IV Conformity Paths &amp; 10-Year Technical File Retention</h2>
+    <p>
+      Under <strong>Article 32</strong>, roughly 90% of general software qualifies as <strong>Default Products</strong> eligible for internal self-assessment (<strong>Module A</strong>). However, products falling into the 23 <strong>Important Class I / Class II (Annex III)</strong> categories—such as identity management, browsers, password managers, VPNs, SIEMs, operating systems, hypervisors, container runtimes, and firewalls—or <strong>Critical (Annex IV)</strong> hardware security boxes/smartcards must either apply an official EU Harmonised Standard or undergo third-party Notified Body conformity assessment (Module B+C or Module H). Verify your exact category against the <a href="https://cra.novaerp.vn/classifier/?utm_source=github_pages">Annex III/IV Product Class Wizard</a>, review <a href="https://cra.novaerp.vn/guides/?utm_source=github_pages">EU CRA Engineering Playbooks</a>, and retain 10-year release SBOM/OpenVEX bundles inside <a href="https://cra.novaerp.vn/vault/?utm_source=github_pages">CRAGate Vault</a>.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>EU CRA Product Tier</th>
+            <th>Legal Basis</th>
+            <th>Representative Software / Hardware Examples</th>
+            <th>Permitted Conformity Modules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Default Products</strong></td>
+            <td>Art. 3(1) &amp; Art. 32(1)</td>
+            <td>B2B SaaS clients, productivity apps, web/mobile packages, developer CLI utilities.</td>
+            <td>Internal Control Self-Assessment (<strong>Module A</strong>).</td>
+          </tr>
+          <tr>
+            <td><strong>Important · Class I</strong></td>
+            <td>Annex III Class I &amp; Art. 32(2)</td>
+            <td>IAM/PAM, browsers, password vaults, VPNs, SIEMs, boot managers, PKI, OS, routers.</td>
+            <td>Harmonised Standard + Module A, or Module B+C / Module H.</td>
+          </tr>
+          <tr>
+            <td><strong>Important · Class II</strong></td>
+            <td>Annex III Class II &amp; Art. 32(3)</td>
+            <td>Hypervisors, container runtimes, firewalls, IDS/IPS, tamper-resistant microcontrollers.</td>
+            <td>Mandatory third-party Module B+C, Module H, or EUCC certification.</td>
+          </tr>
+          <tr>
+            <td><strong>Critical Products</strong></td>
+            <td>Annex IV &amp; Art. 32(4)</td>
+            <td>Hardware security boxes (HSMs), smart meter gateways, smartcards, secure elements.</td>
+            <td>European cybersecurity certification scheme (at least assurance level substantial).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Regardless of tier, <strong>Article 13(8)</strong> and <strong>Annex VII</strong> require manufacturers to preserve technical documentation—including design architecture, Coordinated Vulnerability Disclosure (CVD) policy (<code>/.well-known/security.txt</code>), release SBOM snapshots, and signed OpenVEX records—for at least <strong>10 years</strong> after placing the product on the EU market or throughout the declared support period, whichever is longer.
+    </p>
+  </article>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Part of the <a href="/">FolkKey 2026–2027 Compliance &amp; Cross-Border Engineering Suite</a> ·
+        Live EU CRA Studio: <a href="https://cra.novaerp.vn/?utm_source=github_pages">cra.novaerp.vn</a> ·
+        GitHub Action &amp; Dataset: <a href="https://github.com/folkkey/eu-cra-sbom-openvex-toolkit">folkkey/eu-cra-sbom-openvex-toolkit@v1</a>
+      </p>
+    </div>
+  </footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

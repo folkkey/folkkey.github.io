@@ -14,7 +14,10 @@
 - [EU Regulation 2023/1545 (82 Fragrance Allergens) LIMS & Grouping Guide](https://folkkey.github.io/eu-2023-1545-82-fragrance-allergens-lims-guide/)
 - [EU Cyber Resilience Act OpenVEX v0.2.0 & ENISA Article 14 24-Hour Reporting Guide](https://folkkey.github.io/eu-cyber-resilience-act-openvex-enisa-24h-guide/)
 
-## Zero-Dependency PyPI & npm CLI Toolchains + GitHub Actions
+## Zero-Dependency MCP Servers (`uvx`), PyPI & npm CLI Toolchains + GitHub Actions
+- PyPI MCP Server (`exploitfirst-mcp` v1.0.0 — CISA KEV/EPSS SBOM, EU CRA OpenVEX v0.2.0 & ENISA Article 14 24h/72h/14d): https://pypi.org/project/exploitfirst-mcp/ (`uvx exploitfirst-mcp` · Early-Adopter 50% OFF code `LAUNCH50` -> $9.50 Alerts / $14.50 OpenVEX Studio)
+- PyPI MCP Server (`dutymeter-mcp` v1.0.0 — 2026–2027 Tariffs, US Section 321 Repeal, EU €3+€2 IOSS & EU 2023/1545 82 Cosmetic Allergens): https://pypi.org/project/dutymeter-mcp/ (`uvx dutymeter-mcp` · Early-Adopter 50% OFF code `LAUNCH50` -> $19.50 Commercial Invoice PDF / $9.50 EU 82-Allergen Calc)
+- GitHub MCP Monorepo (`folkkey/mcp-compliance-servers` v1.0.0 — Claude Desktop, Cursor & Windsurf configs): https://github.com/folkkey/mcp-compliance-servers/releases/tag/v1.0.0
 - PyPI CLI (`exploitfirst` v1.1.0 — SARIF 2.1.0 & OpenVEX v0.2.0): https://pypi.org/project/exploitfirst/ (`pip install exploitfirst==1.1.0` / `uvx exploitfirst --format openvex`)
 - PyPI CLI (`cragate` v1.0.0 — EU CRA SBOM, OpenVEX & ENISA 24h): https://pypi.org/project/cragate/ (`pip install cragate` / `uvx cragate`)
 - PyPI CLI (`dutymeter` v1.0.0 — 2026–2027 Cross-Border Landed Cost): https://pypi.org/project/dutymeter/ (`pip install dutymeter` / `uvx dutymeter`)
